@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chúc mừng 20/10</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: black;
+      color: pink;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+    }
+
+    .text {
+      position: absolute;
+      white-space: nowrap;
+      animation: fall linear infinite;
+      opacity: 0.85;
+      text-shadow: 0 0 10px #ff99cc;
+      font-weight: 600;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10%);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh);
+        opacity: 0.3;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const messages = [
+      "💐 Chúc mừng ngày Phụ nữ Việt Nam 20/10 💐",
+      "💖 Chúc các bạn nữ luôn xinh đẹp và hạnh phúc 💖",
+      "🌸 Chúc nụ cười luôn nở trên môi 🌸",
+      "✨ Chúc bạn ngày càng thành công và rạng rỡ ✨",
+      "🎀 20/10 thật vui vẻ nhé! 🎀",
+      "🌷 Bạn là bông hoa đẹp nhất hôm nay 🌷",
+      "☀️ Tỏa sáng như ánh nắng ban mai ☀️",
+      "💝 Luôn được yêu thương và trân trọng 💝"
+    ];
+
+    function createText() {
+      const text = document.createElement('div');
+      text.classList.add('text');
+      text.textContent = messages[Math.floor(Math.random() * messages.length)];
+      text.style.left = Math.random() * window.innerWidth + 'px';
+      text.style.animationDuration = (6 + Math.random() * 5) + 's';
+      text.style.fontSize = (28 + Math.random() * 16) + 'px';
+      text.style.color = ['#ff99cc', '#ff66b2', '#ffb6c1', '#ffe6f2'][Math.floor(Math.random() * 4)];
+      document.body.appendChild(text);
+
+      // Xóa chữ sau khi rơi xong
+      setTimeout(() => text.remove(), 12000);
+    }
+
+    // Liên tục tạo chữ rơi
+    setInterval(createText, 250);
+  </script>
+</body>
+</html>
